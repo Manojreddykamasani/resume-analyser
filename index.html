@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer | Job Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-logo">Job Vault</h1>
+    </header>
+
+    <main class="container">
+        <div class="analyzer-card">
+            <h2>AI-Powered Resume Analyzer</h2>
+            <p>Upload your resume and paste a job description to see your match score.</p>
+            
+            <form id="analyzer-form">
+                <div class="form-group">
+                    <label for="resume-upload" class="file-upload-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Upload Resume</span>
+                    </label>
+                    <input type="file" id="resume-upload" accept=".pdf,.doc,.docx" hidden>
+                    <span id="file-name" class="file-name-display">No file chosen</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="job-description">Job Description</label>
+                    <textarea id="job-description" rows="8" placeholder="Paste the job description here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Analyze Resume</button>
+            </form>
+        </div>
+
+        <div id="results-section" class="results-card hidden">
+            <h2>Analysis Complete</h2>
+            <div class="results-grid">
+                <div class="score-container">
+                    <div class="score-circle">
+                        <span class="score-value">75%</span>
+                    </div>
+                    <p class="score-label">Match Score</p>
+                </div>
+                <div class="details-container">
+                    <h3>Missing Keywords</h3>
+                    <div class="keywords">
+                        <span class="keyword">Excel</span>
+                        <span class="keyword">GST</span>
+                        <span class="keyword">Audit</span>
+                    </div>
+                    <h3>Suggestions</h3>
+                    <p class="suggestions">Consider adding more project details with quantifiable results to better match the required skills.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
